@@ -1,6 +1,6 @@
 
 # FASE 2 – CONTROLLO E SIMULAZIONE SU MATLAB/SIMULINK
-Ottenute le equazioni della dinamica del sistema nell'intorno del punto di equilibrio usiamo il software Matlab per andare ad analizzare e controllare il sistema in diversi scenari. 
+Ottenute le equazioni della dinamica del sistema e linearizzate nell'intorno del punto di equilibrio usiamo il software Matlab per andare ad analizzare e controllare il sistema in diversi scenari. 
 
 ## PENDOLO SEMPLICE CON FILTRO DI KALMAN
 Al fine di verificare l’efficacia dell’inserimento di un filtro di Kalman per il filtraggio del segnale uscente dal sensore giroscopico, è stato deciso di confrontare il segnale uscente dal sensore senza alcuna manipolazione e quello del sensore dopo il filtraggio con Kalman usando il modello del pendolo semplice. 
