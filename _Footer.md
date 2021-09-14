@@ -15,12 +15,14 @@ La comunicazione tra ESP32 e il driver dei motori elettrici avviene tramite I2C.
 Il prodotto ha un peso complessivo di 162 g e le dimensioni sono 30 x 100 x 105 mm.
 
 # FASE 1 – MODELLAZIONE
+In prima analisi è stato modellato il pendolo semplice per poi andare a studiare il caso più complesso del pendolo inverso su carrello.
+Per la modellazione del sistema è stata utilizzata la tecnica di Newton-Eulero. Il sistema presenta delle non linearità e pertanto è stato successivamente linearizzato nel punto di equilibrio ottenendo le seguenti equazioni:
 
-In questa fase ci siamo concentrati sulla modellazione del pendolo semplice ed invertito con carrello usando la tecnica di Newton-Eulero. Il modello del pendolo semplice è stato trovato come segue:
 
 
+# FASE 2 – CONTROLLO E SIMULAZIONE SU MATLAB/SIMULINK
+Ottenute le equazioni della dinamica del sistema nell'intorno del punto di equilibrio usiamo il software Matlab per andare ad analizzare e controllare il sistema in diversi scenari. 
 
-Definiamo gli assi in funzione dell’angolo tra la posizione del pendolo e la posizione a riposo (verticale):
-$x=l sin(θ)$
-$y=l cos⁡(θ)$
-
+## PENDOLO SEMPLICE CON FILTRO DI KALMAN
+Al fine di verificare l’efficacia dell’inserimento di un filtro di Kalman per il filtraggio del segnale uscente dal sensore giroscopico, è stato deciso di confrontare il segnale uscente dal sensore senza alcuna manipolazione e quello del sensore dopo il filtraggio con Kalman usando il modello del pendolo semplice. 
+Nel [codice](https://github.com/AdolfoCA/PSC-Progettazione-di-sistemi-di-controllo/blob/main/Simulazioni%20Pendolo_Carretto%20Matlab/Pendolo_semplice_con_FdK.m) vengono costruiti tre sistemi: il primo, _sysD_, ovvero il sistema con disturbo su processo e rumore su misura; il secondo _sysE_, ovvero il sistema con solo disturbo sul processo; infine _sysKF_ che è il sistema Filtro di Kalman che prende in ingresso gli ingressi e le uscite “sporche” del sistema _sysD_ e quindi stima lo stato del sistema _sysD_. Il sistema _sysE_ viene usato per operare alcune comparazioni tra lo stato stimato e quello reale. 
