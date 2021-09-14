@@ -5,8 +5,5 @@ Prof. David Scaradozzi
 
 ***
 
-Autori: 
-Adolfo Damiano Cafaro 
-Oleg Genova
-Giovanni Latiano
+Autori: Adolfo Damiano Cafaro, Oleg Genova, Giovanni Latiano
 
