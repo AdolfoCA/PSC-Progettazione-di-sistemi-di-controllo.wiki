@@ -1,0 +1,6 @@
+# Fase 3 - Controllo del Bala-C tramite PID
+In questa fase ci siamo concentrati sulla progettazione di un sistema di controllo per garantire la stabilità del Bala-c e quindi non farlo cadere. Abbiamo usato due approcci, il primo è stato lo sviluppo di un controllore PID senza filtro di Kalman, il secondo è stato lo sviluppo di un controllore PID con filtro di Kalman. Entrambi i controlli sono scritti su Arduino e caricati sul microcontrollore M5StackCPlus. Lo schema di controllo del primo metodo è il seguente:  
+![figura 9](https://github.com/AdolfoCA/PSC-Progettazione-di-sistemi-di-controllo/blob/main/immagini/9.jpg)
+
+dove _rif_ è l’angolo desiderato. Nel nostro caso il robot è in equilibrio instabile quando l’angolo misurato dalla IMU è di -101.0°. Si vede poi come l’errore trovato tra la misura _y_ ed il rifermento _rif_ vada a finire nel PID il quale genera l’opportuno segnale di controllo. 
+Il controllo è stato implementato nel codice C++ [BALA-C_PID](https://github.com/AdolfoCA/PSC-Progettazione-di-sistemi-di-controllo/blob/main/BALA-C%20(progetto%20finito)/BALA-C_PID/BALA-C_PID.ino).
