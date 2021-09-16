@@ -14,7 +14,7 @@ Gli autovalori del controllore e dell’osservatore sono stati scelti per tentat
 ## CONTROLLO DEL PENDOLO INVERTITO TRAMITE ALLOCAZIONE DEGLI AUTOVALORI E STIMA DELLO STATO CON FILTRO DI KALMAN
 Riprendiamo l’esperimento del paragrafo precedente, supponendo però che il sistema sia soggetto ad un disturbo sul modello dei parametri e ad un disturbo sulla misura. In questo caso per utilizzare la tecnica di allocazione degli autovalori tramite retroazione dallo stato è necessario andare a stimare il vettore di stato tramite un filtro di Kalman. 
 Essendo il sistema lineare nell'intorno del punto di equilibrio posso utilizzare il principio di sovrapposizione degli effetti e risolvere separatamente il problema della stima con quello del controllo tramite retroazione.
-Nel [codice](https://github.com/AdolfoCA/PSC-Progettazione-di-sistemi-di-controllo/blob/main/BALA-C%20(progetto%20finito)/simulazioneConRumore.m) vado a considerare come matrice di retroazione quella definita nel paragrafo precedente e come stima del vettore di stato quella fatta andando ad utilizzare il comando “kalman(sys,Q,R)”. 
+Nel [codice](https://github.com/AdolfoCA/PSC-Progettazione-di-sistemi-di-controllo/blob/main/BALA-C%20(progetto%20finito)/simulazioneConRumore.m) andiamo a considerare come matrice di retroazione quella definita nel paragrafo precedente e come stima del vettore di stato quella fatta andando ad utilizzare il comando “kalman(sys,Q,R)”. 
 All’inizio della simulazione la sigma-algebra che descrive lo spazio delle misurazioni è povera e il valore stimato è molto distante dal valore effettivo. Col passare del tempo la sigma algebra diventa più ricca e quindi la stima più accurata. 
 
 ## CONTROLLO DEL PENDOLO CON CARRELLO CON PID E FILTRO DI KALMAN
